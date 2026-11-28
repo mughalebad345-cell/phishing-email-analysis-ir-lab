@@ -27,8 +27,7 @@ Extracted from Case 2 (phishing sample). Case 1 (Kling) was benign — no IOCs.
 | Type | Indicator |
 |------|-----------|
 | Attachment name | `Account_Statement_Nov2026.pdf.html` (double extension) |
-| SHA-256 | *(compute with the real file if obtained — paste here)* |
-
+| SHA-256 | N/A — attachment named in email but file not included in this sample
 ## Recommended blocklist actions
 
 - Block the three sender domains at the mail gateway.
