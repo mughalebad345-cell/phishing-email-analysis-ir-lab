@@ -1,0 +1,45 @@
+Delivered-To: ebad.victim@example.com
+Received: by 2002:a17:90b:1234:0:0:0:0 with SMTP id xyz;
+        Sat, 15 Nov 2026 03:12:44 -0800 (PST)
+Received: from mail.secure-account-verify.com (unknown [45.133.1.200])
+        by mx.example.com (Postfix) with ESMTP id 9F2A14C0B1
+        for <ebad.victim@example.com>; Sat, 15 Nov 2026 03:12:43 -0800 (PST)
+Authentication-Results: mx.example.com;
+        spf=fail (sender IP is 45.133.1.200) smtp.mailfrom=billing@secure-account-verify.com;
+        dkim=none;
+        dmarc=fail (p=none) header.from=global-pay-services.com
+Received-SPF: fail (example.com: domain of secure-account-verify.com does not designate 45.133.1.200 as permitted sender)
+Return-Path: <billing@secure-account-verify.com>
+Reply-To: "Support" <recover-team@mail-inbox-support.ru>
+From: "Global Pay Services - Security" <no-reply@global-pay-services.com>
+To: ebad.victim@example.com
+Subject: [Action Required] Your account has been temporarily suspended - verify within 24 hours
+Date: Sat, 15 Nov 2026 03:12:40 -0800
+Message-ID: <a71f93c4b2e04d7f@secure-account-verify.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+X-Mailer: PHPMailer 6.1.6 (https://github.com/PHPMailer/PHPMailer)
+X-Training-Sample: SYNTHETIC - defanged phishing sample for SOC analysis practice only
+
+Dear Customer,
+
+We detected an unusual sign-in attempt on your account from a new device.
+For your protection, your account access has been TEMPORARILY SUSPENDED.
+
+You must verify your identity within 24 hours or your account will be
+permanently deactivated and any pending balance will be forfeited.
+
+Verify now:
+  hxxps://global-pay-services.account-verify-secure[.]com/login?id=8831ad92
+
+If you did not request this, you are still required to confirm your details
+to prevent unauthorized access.
+
+Please also find the attached statement for your records.
+
+Thank you,
+Global Pay Services Security Team
+
+-- This is an automated message, please do not reply --
+
+Attachment referenced in original: Account_Statement_Nov2026.pdf.html  (not included in this sample)

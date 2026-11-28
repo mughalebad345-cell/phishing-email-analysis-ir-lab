@@ -1,0 +1,845 @@
+Delivered-To: mughalebad345@gmail.com
+Received: by 2002:a17:907:e286:b0:c50:d976:35d1 with SMTP id 6csp1973417ejw;
+        Fri, 20 Nov 2026 15:51:53 -0800 (PST)
+X-Received: by 2002:a17:90b:3810:b0:3ac:a11a:7c88 with SMTP id 98e67ed59e1d1-3b41c8f3a38mr7223697a91.3.1795218713271;
+        Fri, 20 Nov 2026 15:51:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795218713; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Y7ZqliLEaanXfa06P1cAIAlIkDN6pjulrgYSCgMzxhYEMbIEDeBOvegdwuILLKVLAp
+         T7wwAGXVmsCfv+OQCObzUMWMeYOcd6F1ldyd8UZai8M+NIxFDNShVOTuyHQ7u7eLm9AZ
+         ro/pOnMNRcYreU+CiLOrMtivnlCgHx2Z//mk0Vo7kZLHuoD3sBJz7SItYACelVRjd7YM
+         FE02SwF3BmrPKOowDNunb3LOdxvpQCs0NnpV9MDawAYtqVejW+ilMn24BoHlriQ+kc9X
+         C6/nXvYlhhFmad1v3QH54HYjHtg8V6cp3/0+p9sDGuPnK2dU2CAnhkioyMnsAmYkbTsY
+         xQqA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=precedence:list-unsubscribe-post:list-unsubscribe:feedback-id
+         :reply-to:sesame_open:mime-version:subject:message-id:to:from:date
+         :sender:dkim-signature;
+        bh=pzhDIcmuVf3gHAZlz5mHwROEncw8J8VCMH7Vbe+zl58=;
+        fh=M/orCZRCoamDeueXdKaOumQ/BA6G48KqYXPT9gPEcyM=;
+        b=OTFtcYiFAY7E/s4dgVQKHKHBacgyM1VfElQgRiLAUOtaraxrgRLTk6wCR56WZf4UCX
+         Co+pnfrpQ+EU9VBza3vwuDUi4nBmOB/b6PuG+OTK/i57+teIjMkujSGV481TL9NvdhwR
+         RKlITUMkwpGvUPBpLsKhsjy2ktfstSEMmyoPRpJMZjtmjUuFJxR+dhpa/6iO1GpCaZ1M
+         AyMdQrxdI9KGi4oHbumgT+mJqjWGv+YnVz+LWdvJlZH59hshnsT9WhIB0/Ynq/AZ/zJ8
+         GvNyqHyJo7MWqpWr4DL9m1QY698pTTqm7938XXxQNtkvAM8gH53JXHiIj5WSN3u27i5E
+         mIOw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@user-service.klingai.com header.s=mail header.b=Lg39ViY1;
+       spf=pass (google.com: domain of kling@user-service.klingai.com designates 101.44.172.160 as permitted sender) smtp.mailfrom=kling@user-service.klingai.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=user-service.klingai.com
+Return-Path: <kling@user-service.klingai.com>
+Received: from hwsg1c160.intl.sendcloud.org (hwsg1c160.intl.sendcloud.org. [101.44.172.160])
+        by mx.google.com with ESMTPS id 41be03b00d2f7-cde6d056604si6251234a12.165.2026.11.20.15.51.52
+        for <mughalebad345@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 20 Nov 2026 15:51:53 -0800 (PST)
+Received-SPF: pass (google.com: domain of kling@user-service.klingai.com designates 101.44.172.160 as permitted sender) client-ip=101.44.172.160;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@user-service.klingai.com header.s=mail header.b=Lg39ViY1;
+       spf=pass (google.com: domain of kling@user-service.klingai.com designates 101.44.172.160 as permitted sender) smtp.mailfrom=kling@user-service.klingai.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=user-service.klingai.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+ d=user-service.klingai.com; i=@user-service.klingai.com; q=dns/txt;
+ s=mail; t=1795218711; h=sender : date : from : to : message-id :
+ subject : mime-version : content-type : reply-to : list-unsubscribe :
+ from : list-unsubscribe-post : feedback-id;
+ bh=jhRiIoSSMoRv6YMYngkn+wINeG3af2u0X8On3hylGJA=;
+ b=Lg39ViY18GAhuGA5rhL0LIfSdS3G1/ftEk7JMyjOPOyEKYsApQe5zbpGT07o4W1UAgf3K
+ pDjO8IIuFtAotID9VNDRYdfqo/PQFNuNV4V4Vl/7LBwgUiwlrOkHuTVfxJWh6BeZQTgK4Zc
+ gUPGVSQkibpJ7DSHLf1zP/L1UO/gi4g=
+Sender: kling@user-service.klingai.com
+Received: (go-smtp inbound); Thu, 19 Nov 2026 03:29:08 +0800
+Received: from web.api (Unknown [127.0.0.1]) by SendCloud Inbound Server with ESMTPA id b9iVMx8S.1 envelope-from <kling@user-service.klingai.com>; Thu, 19 Nov 2026 03:29:08 +0800
+Date: Thu, 19 Nov 2026 03:29:08 +0800 (CST)
+From: Kling <kling@user-service.klingai.com>
+To: mughalebad345@gmail.com
+Message-ID: <1795030148197_113709_2321625_5622.sc-10-2-255-202-inbound0@user-service.klingai.com>
+Subject: =?utf-8?q?Kling_Image_4=2E0_Is_Now_Live_=F0=9F=93=A3?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="----=_Part_10134701_1509323055.1795030148190"
+sesame_open: 3de0be30478255bab0a4c78a5a664774
+REPLY-TO: Kling <kling@user-service.klingai.com>
+X-SENDCLOUD-UUID: 1795030148197_113709_2321625_5622.sc-10-2-255-202-inbound0$mughalebad345@gmail.com
+X-SENDCLOUD-LOG: 1795030148197_113709_2321625_5622.sc-10-2-255-202-inbound0$mughalebad345@gmail.com#mughalebad345@gmail.com#813752#113709#2624086##163934#101.44.172.160
+X-SENDCLOUD-LOG-NEW: MTc5NTAzMDE0ODE5N18xMTM3MDlfMjMyMTYyNV81NjIyLnNjLTEwLTItMjU1LTIwMi1pbmJvdW5kMCRtdWdoYWxlYmFkMzQ1QGdtYWlsLmNvbSNtdWdoYWxlYmFkMzQ1QGdtYWlsLmNvbSM4MTM3NTIjMTEzNzA5IzI2MjQwODYjIzE2MzkzNCMxMDEuNDQuMTcyLjE2MA==
+Feedback-ID: 813752:113709:1:sc_cn
+X-subID: 1795030148197_113709_2321625_5622.sc-10-2-255-202-inbound0
+List-Unsubscribe: <mailto:2624086_813752_1795030148197_113709_2321625_5622.sc-10-2-255-202-inbound0@user-service.klingai.com?subject=unsubscribe_eNodijEOgCAMAP_SuSEtFIpvMQ6l0snN0fh3icnlbrkdAAmXIOy65yoTJ5HEmhM3AuQq-LzIrWxF_nPRK0v2YkbDydx1aMwRfdrZRCPg-ACGaRXjOjo6djE=>, <https://mail-track.klingai.com/track/unsubscribe.do?p=eyJ1c2VyX2lkIjogMTEzNzA5LCAidGFza19pZCI6ICIiLCAiZW1haWxfaWQiOiAiMTc5NTAzMDE0ODE5N18xMTM3MDlfMjMyMTYyNV81NjIyLnNjLTEwLTItMjU1LTIwMi1pbmJvdW5kMCRtdWdoYWxlYmFkMzQ1QGdtYWlsLmNvbSIsICJwYWdlX2lkIjogLTEsICJzaWduIjogImJmNzA5YmQ2YjdjYzQ3YzMzZjAwNzJhZTExYWUzZjgxIiwgInVzZXJfaGVhZGVycyI6IHt9LCAibGFiZWwiOiAyNjI0MDg2LCAidHJhY2tfZG9tYWluIjogIm1haWwtdHJhY2sua2xpbmdhaS5jb20iLCAicmVhbF90eXBlIjogIiIsICJuZXRlYXNlIjogImZhbHNlIiwgIm91dF9pcCI6ICIxMDEuNDQuMTcyLjE2MCIsICJjb250ZW50X3R5cGUiOiAiIiwgInJlY2VpdmVyIjogIm11Z2hhbGViYWQzNDVAZ21haWwuY29tIiwgIm1haWxsaXN0X2lkIjogMCwgIm92ZXJzZWFzIjogIiIsICJjYXRlZ29yeV9pZCI6IDgxMzc1MiwgIm91dF9wb29sX2lkIjogMTU0LCAidGVtcGxhdGVfaWQiOiAxNjM5MzR9>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Precedence: bulk
+
+
+------=_Part_10134701_1509323055.1795030148190
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html><html lang=3D"en" xmlns=3D"http://www.w3.org/1999/xhtml" xml=
+ns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com=
+:office:office"><head><!--[if gte mso 15]>
+    <xml>
+    <o:OfficeDocumentSettings>
+    <o:AllowPNG/>
+    <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    <![endif]--><meta http-equiv=3D"Content-Type" content=3D"text/html;char=
+set=3DUTF-8"><meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge"><me=
+ta name=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=3D1"><ti=
+tle></title><style type=3D"text/css">*{padding:0;margin:0}html,body{padding=
+:0;margin:0;font-size:14px;line-height:normal;color:initial;-webkit-text-si=
+ze-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%;font-family=
+:Source Han Sans CN,Helvetica Neue,Helvetica,Microsoft YaHei,Arial,sans-ser=
+if !important}img{-ms-interpolation-mode:bicubic}a:link,a:visited,a:hover{t=
+ext-decoration:inherit !important}a[x-apple-data-detectors]{color:inherit !=
+important;text-decoration:inherit !important;font-size:inherit !important;f=
+ont-family:inherit !important;font-weight:inherit !important;line-height:in=
+herit !important}img,a img{border:0;height:auto;outline:none;text-decoratio=
+n:none}a[href^=3Dtel],a[href^=3Dsms]{color:inherit;cursor:default;text-deco=
+ration:none}p{line-height:normal;margin:0}table,td{mso-table-lspace:0pt !im=
+portant;mso-table-rspace:0pt !important}p,a,span{mso-line-height-rule:exact=
+ly}td,p,span,a{word-break:break-word}.unmso-btn,.unmso-btn td,.unmso-btn td=
+ a{mso-hide:all !important}ul,ol{-webkit-padding-start:20px;padding-inline-=
+start:20px}a{color:initial;font-style:normal;font-weight:normal;text-decora=
+tion:none;direction:ltr}.py-templateWrap .tinymce-wrap a{color:inherit;font=
+-style:normal;font-weight:normal;text-decoration:none;direction:ltr}.py-tem=
+plateWrap a.widgetButton{text-decoration:none}.py-templateWrap p{line-heigh=
+t:normal;margin:0}.py-templateWrap .widgetButton p{line-height:unset;line-h=
+eight:inherit}.py-templateWrap .widgetButton p span{line-height:inherit}.py=
+-templateWrap .table-wrap p{line-height:inherit}@media only screen and (max=
+-width: 480px){.WidgetImage .fullwidth .ssImage{height:auto !important;widt=
+h:100% !important}.row-multi .py-mobileImage-container .WidgetImagePlain .s=
+sImage,.row-multi .py-mobileImage-container .WidgetImageTextContainer .ssIm=
+age{height:auto !important;width:100% !important}.row-multi .py-mobileImage=
+-original .WidgetImagePlain .ssImage,.row-multi .py-mobileImage-original .W=
+idgetImageTextLegacy .ssImage{height:auto !important;width:auto !important;=
+max-width:100% !important}.row-multi .py-mobileImage-original .WidgetImageT=
+extSizeV2 .ssImage{height:auto !important;max-width:100% !important}.video-=
+mobileFit{height:auto !important;width:100% !important;max-width:100% !impo=
+rtant}.py-shapeWrap-mobileFit .py-colWrap{width:100% !important;display:blo=
+ck !important}.py-shapeWrap-mobileFit colgroup{display:none}.mobile-hide{di=
+splay:none !important}.mobile-show{display:table !important;height:auto !im=
+portant;overflow:visible !important;max-height:unset !important;visibility:=
+visible !important;width:100% !important}}</style><style>@media print{.gr_n=
+o_print, :host(.gr_no_print), [data-grammarly-part]{display:none !important=
+}}.f1l1o3bf{font-family:Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI=
+', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif, Arial;f=
+ont-style:normal;font-weight:400}.f1l1o3bf button, .f1l1o3bf input, .f1l1o3=
+bf textarea{font-family:inherit}.f1i95ii3{border-top:0.5px solid var(--orig=
+in-color-border-base-subdued)}.f1a8rywe{min-width:0}.f1mpvv25{min-width:100=
+%;width:0}.fjz5tje{-moz-appearance:none;-webkit-appearance:none;appearance:=
+none;background:none;border:none;color:var(--origin-color-text-base-default=
+);cursor:pointer;font:inherit;letter-spacing:inherit;padding:0;text-decorat=
+ion:underline;text-underline-position:from-font}.f1h70aqx{background-color:=
+var(--origin-color-background-base-default);border:1px solid var(--origin-c=
+olor-border-base-subdued);border-radius:20px;box-shadow:var(--origin-elevat=
+ion-base-low);overflow:hidden;width:200px}.fmq2x1j{align-items:center;align=
+-self:stretch;background-color:var(--origin-color-background-base-default);=
+box-sizing:border-box;justify-content:flex-start;padding:8px 8px 8px 16px;t=
+ransition:min-width 150ms cubic-bezier(0.05, 0.6, 0, 1), max-width 150ms cu=
+bic-bezier(0.05, 0.6, 0, 1), height 150ms cubic-bezier(0.05, 0.6, 0, 1)}.fm=
+q2x1j .origin-text-field{min-width:60px !important}.fmq2x1j .origin-text-fi=
+eld-container{outline:unset !important}.f1l341kl{flex-grow:1;min-width:0;ov=
+erflow:hidden;transition:width 0.2s ease, opacity 0.15s ease}.f16j9z5c{flex=
+-shrink:0}.fqfe0y8{align-items:center;display:flex;flex-shrink:0;justify-co=
+ntent:center}.f6s1ra9{color:var(--origin-color-text-base-subdued);font-size=
+:12px;line-height:30px;overflow:hidden;text-overflow:ellipsis;white-space:n=
+owrap}.fsdve5q{border:unset !important;font-size:12px !important;height:30p=
+x !important;padding:0 !important}.f1y7tzm9{border-radius:50%;flex-shrink:0=
+;height:30px;width:30px}.fkqitdh{font-size:12px;padding-right:16px;pointer-=
+events:none;position:absolute;visibility:hidden;white-space:pre}.fa7ohrq{ba=
+ckground:transparent;border:none;border-top-left-radius:20px;border-top-rig=
+ht-radius:20px;display:block;overflow:hidden;vertical-align:top}.f1lzxbh5{t=
+ransform:none}.f2iyhnc{--ease-out:cubic-bezier(0, 0.8, 0.2, 1)}.f1c6kbrm{he=
+ight:0;overflow:hidden;pointer-events:none;width:0}.fkiiwe1{background-colo=
+r:var(--origin-color-background-base-default);border:1px solid var(--origin=
+-color-border-base-subdued);border-radius:20px;box-shadow:var(--origin-elev=
+ation-base-low);box-sizing:content-box;display:flex;flex-direction:column;m=
+in-width:200px;overflow:hidden;transition:width 300ms cubic-bezier(0, 0.8, =
+0.2, 1), height 300ms cubic-bezier(0, 0.8, 0.2, 1)}.f1mgyl9u{position:relat=
+ive}.fkxp4c0{background:transparent !important;border:none !important;borde=
+r-radius:0 !important;border-top:0.5px solid var(--origin-color-border-base=
+-subdued) !important;box-shadow:none !important;box-sizing:border-box;min-w=
+idth:200px;width:-moz-max-content;width:max-content}.f1w5w47h{position:abso=
+lute;right:8px;top:50%;transform:translateY(-50%);z-index:1}.f1sjiwcg{box-s=
+izing:border-box;max-height:226px;overflow-y:auto}.f1sjiwcg button[role=3D"=
+menuitem"]{flex-shrink:0}.f1jhsh4f.f1jhsh4f{max-height:196px}.fhbth78{backg=
+round-color:var(--origin-color-background-base-default);border:1px solid va=
+r(--origin-color-border-base-subdued);border-radius:20px;box-shadow:var(--o=
+rigin-elevation-base-low);overflow:hidden}.fcym66q{min-width:100%;width:-mo=
+z-max-content;width:max-content}@keyframes f1gwuh0p{from{opacity:0}to{opaci=
+ty:1}}.fvrf9c6{animation:f1gwuh0p 0.2s cubic-bezier(0.1, 0.65, 0.2, 1) forw=
+ards;max-width:-moz-fit-content;max-width:fit-content;opacity:0}.f1xouhq2{b=
+ackground:transparent !important;cursor:default !important;max-width:100%;p=
+adding:0 !important;width:100%}.f1xouhq2 > span{display:flex;flex:1 1 auto}=
+.f1xouhq2 > span > .gds-box{display:flex;flex:1 1 auto;padding-bottom:0 !im=
+portant;padding-top:0 !important}.f1xouhq2 > span > .gds-box > .gds-flex{fl=
+ex:1 1 auto}.f1xouhq2 button path{--origin-color-menu-icon-hover:currentCol=
+or !important}.f1xouhq2:focus .f1446dei{background:var(--origin-color-butto=
+n-tertiary-fill-hover)}</style></head><body data-new-gr-c-s-check-loaded=3D=
+"14.1347.0" data-gr-ext-installed=3D"" data-gr-ext-go-mode=3D"" data-gr-aaa=
+-loaded=3D"14.1347.0"><!--[if !gte mso 9]><!----><span id=3D"2685675" style=
+=3D"display:none; font-size:0px; line-height:0px; max-height:0px; max-width=
+:0px; opacity:0; overflow:hidden; visibility:hidden; mso-hide:all;">=F0=9F=
+=92=8E Experience Stunningly Realistic, Sharp, Precise Image Creation!</spa=
+n><center><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"=
+100%"><tbody><tr><td align=3D"center" style=3D"overflow:hidden;font-size:0;=
+padding:0;margin:0;line-height:0;"><img width=3D"1" height=3D"1" style=3D"w=
+idth:1px;height:1px" alt=3D"" src=3D"https://mail-track.klingai.com/track/o=
+pen2/eNp1jksOwjAMRO8SsUwi27GTZsc9EKrcNJSKtkh8Voi7Q-ma7cxo3js0GJKQNcYaTFkgAH=
+KDObX4LSC3FAgjSSuRyN-LQ3DkSMQRkBuX7vpcetjNz-GsU-20Dyz7YdZx8uU6G0uRGJpowZqTT=
+ve6YgA9s8dEHiOYH3qNG-EMrH3NHYdak0opLInllEJU3lbrs3vctFz8ZRqXQceN83rbTdii8Hf2=
+zwdjyIGPHyjNQYU=3D.gif"/></td></tr></tbody></table></center><!--<![endif]--=
+><center data-v-684605a7=3D"" data-v-4ff24956=3D"" class=3D"tmp-bodyContent=
+"><table data-v-684605a7=3D"" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" height=3D"100%" width=3D"100%" style=3D"background-color: rgb(255, 255,=
+ 255); padding: 0px;"><tbody data-v-684605a7=3D""><tr data-v-684605a7=3D"">=
+<td data-v-684605a7=3D"" align=3D"center" valign=3D"top"><!--[if (gte mso 9=
+)|(IE)]><table align=3D"center" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" width=3D"600" style=3D"width:600px;mso-table-lspace:0pt;mso-table-rs=
+pace:0pt"><tr><td><![endif]--><table data-v-684605a7=3D"" border=3D"0" cell=
+padding=3D"0" cellspacing=3D"0" width=3D"100%" class=3D"tmp-outer" style=3D=
+"max-width: 600px;"><tbody data-v-684605a7=3D""><tr data-v-684605a7=3D""><t=
+d data-v-684605a7=3D""><table data-v-684605a7=3D"" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"max-width: 600px; margin: =
+0px auto; width: 100%;"><tbody data-v-684605a7=3D""><tr data-v-684605a7=3D"=
+"><td data-v-684605a7=3D"" width=3D"100%"><table data-v-684605a7=3D"" borde=
+r=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" align=3D"center"=
+ class=3D"py-templateWrap" style=3D"background-color: transparent !importan=
+t; margin: 0px auto !important; width: 100% !important; overflow: hidden;">=
+<tbody><tr data-v-684605a7=3D"" class=3D"row row-1"><td data-v-684605a7=3D"=
+" align=3D"center" style=3D"background-color: transparent;"><table data-v-6=
+84605a7=3D"" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0=
+" role=3D"presentation"><tbody><tr><td width=3D"100%"><table data-v-684605a=
+7=3D"" bgcolor=3D"transparent" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" width=3D"100%" class=3D"py-shapeWrap" style=3D"margin: 0px auto; wid=
+th: 100%; table-layout: fixed; background-color: transparent;"><tbody data-=
+v-684605a7=3D""><tr data-v-684605a7=3D""><td data-v-684605a7=3D"" align=3D"=
+center" valign=3D"top" style=3D"padding: 0px; vertical-align: top;"><div da=
+ta-v-0aefc895=3D"" data-v-684605a7=3D"" class=3D"column-btn" style=3D"left:=
+ -40px; display: none;"><div data-v-0aefc895=3D"" class=3D"ant-btn-group an=
+t-btn-group-sm"><button data-v-0aefc895=3D"" type=3D"button" class=3D"ant-b=
+tn ant-btn-default ant-btn-icon-only"><i aria-label=3D"icon: plus" class=3D=
+"anticon anticon-plus"><svg viewBox=3D"64 64 896 896" data-icon=3D"plus" wi=
+dth=3D"1em" height=3D"1em" fill=3D"currentColor" aria-hidden=3D"true" focus=
+able=3D"false" class=3D""><path d=3D"M482 152h60q8 0 8 8v704q0 8-8 8h-60q-8=
+ 0-8-8V160q0-8 8-8z"></path><path d=3D"M176 474h672q8 0 8 8v60q0 8-8 8H176q=
+-8 0-8-8v-60q0-8 8-8z"></path></svg></i></button><button data-v-0aefc895=3D=
+"" disabled=3D"disabled" type=3D"button" class=3D"ant-btn ant-btn-default a=
+nt-btn-icon-only"><i aria-label=3D"icon: minus" class=3D"anticon anticon-mi=
+nus"><svg viewBox=3D"64 64 896 896" data-icon=3D"minus" width=3D"1em" heigh=
+t=3D"1em" fill=3D"currentColor" aria-hidden=3D"true" focusable=3D"false" cl=
+ass=3D""><path d=3D"M872 474H152c-4.4 0-8 3.6-8 8v60c0 4.4 3.6 8 8 8h720c4.=
+4 0 8-3.6 8-8v-60c0-4.4-3.6-8-8-8z"></path></svg></i></button></div></div><=
+table data-v-684605a7=3D"" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ width=3D"100%" style=3D"table-layout: fixed;"><tbody data-v-684605a7=3D"">=
+<tr data-v-684605a7=3D""><td data-v-684605a7=3D"" width=3D"100.00%" column=
+=3D"" valign=3D"top" class=3D"py-colWrap colWrap-1-1-1" style=3D"width: 100=
+%; font-weight: normal; padding: 0px; text-align: initial; vertical-align: =
+top;"><table data-v-684605a7=3D"" width=3D"100%" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation"><tbody><tr><td width=3D"100%=
+"><table data-v-684605a7=3D"" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" width=3D"100%" align=3D"center" style=3D"width: 100%; box-sizing: borde=
+r-box; line-height: normal; font-size: 14px; mso-table-lspace: 0pt; mso-tab=
+le-rspace: 0pt;"><tbody><tr><td class=3D"Widget index-module_Widget_3Alx7" =
+style=3D"padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padd=
+ing-left: 10px; mso-table-lspace: 0pt; mso-table-rspace: 0pt;"><table data-=
+v-f2d02f06=3D"" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=3D"l=
+eft" width=3D"100%" class=3D"WidgetImage WidgetImagePlain" style=3D"mso-tab=
+le-lspace: 0pt; mso-table-rspace: 0pt;"><tbody data-v-f2d02f06=3D""><tr dat=
+a-v-f2d02f06=3D""><td data-v-f2d02f06=3D"" align=3D"center" valign=3D"top" =
+style=3D"mso-table-lspace: 0pt; mso-table-rspace: 0pt;"><table data-v-f2d02=
+f06=3D"" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=3D"left" wi=
+dth=3D"100%" style=3D"mso-table-lspace: 0pt; mso-table-rspace: 0pt;"><tbody=
+ data-v-f2d02f06=3D""><tr data-v-f2d02f06=3D""><td data-v-f2d02f06=3D"" ali=
+gn=3D"left" valign=3D"top" class=3D"fullwidth" style=3D"mso-table-lspace: 0=
+pt; mso-table-rspace: 0pt;"><a data-v-f2d02f06=3D"" href=3D"https://mail-tr=
+ack.klingai.com/track/click2/eNp1kMtKxTAQht8l2F2SZia3dqcggvgIImWaxp5w2vTQy0=
+LEd7c9XbkQZjPzf4v_m_cKtLfIGeMMfG2VVmAqqH0De6DqBjWCQ9tYhyiXIEAJFGitQIUi5Xbac=
+qcexq2_0BBb6rSxj_1IaZBhGhlHh0ZVjrPLut6WQj-V5XVIuZeUyjkOkZYo8rTGP8tSvh1M8zpS=
+HxtT6Jf16xYL_dwlGqa-QLdM2xyOS0s5x5lxxdknDUs8NBRIYyR4lOAUu6vtQxQpWB8woI2IHfo=
+QsYIKSCkDXXtSR3OxzhSu8t6T0unx_cPPh3CwZsf-8wWna20-fgGK1mOC.html" target=3D"_=
+blank" rel=3D"noopener noreferrer nofollow" style=3D"display: block;" ><spa=
+n data-v-f2d02f06=3D"" style=3D"margin:0;padding:0;display:block">
+            <span>
+              <!--[if !mso]><!-->
+            </span>
+            <table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=
+=3D"border-collapse:separate;margin:0;vertical-align:top;max-width:100%;wid=
+th:100%;height:auto">
+        <tbody>
+          <tr>
+            <td align=3D"left" valign=3D"top" style=3D"border:0;border-radi=
+us:0;margin:0">
+              <img title=3D"" src=3D"https://sscdn2.ltyears.com/editor/2659=
+0/20261113/4faacd94eb4072b4dcff800f36bce726.png" class=3D"ssImage" alt=3D"i=
+mg" width=3D"580" height=3D"auto" style=3D"max-width:100%;height:auto;borde=
+r-radius:undefined;border:0;display:block;">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+            <span>
+              <!--<![endif]-->
+            </span>
+            <span>
+              <!--[if mso]>
+              <img src=3D"https://sscdn2.ltyears.com/editor/26590/20261113/=
+4faacd94eb4072b4dcff800f36bce726.png" title=3D"" class=3D"ssImage" alt=3D"i=
+mg" width=3D"580" height=3D"auto" style=3D"width:580px;max-width:580px;heig=
+ht:auto;border-radius:undefined;border:0;display:block;" />
+              <![endif]-->
+            </span>
+          </span></a><!----></td></tr></tbody></table></td></tr></tbody></t=
+able></td></tr></tbody></table></td></tr></tbody></table><table data-v-6846=
+05a7=3D"" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" r=
+ole=3D"presentation"><tbody><tr><td width=3D"100%"><table data-v-684605a7=
+=3D"" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" align=
+=3D"center" style=3D"width: 100%; box-sizing: border-box; background-color:=
+ rgb(255, 255, 255); line-height: normal; font-size: 14px; mso-table-lspace=
+: 0pt; mso-table-rspace: 0pt;"><tbody><tr><td class=3D"Widget index-module_=
+Widget_3Alx7" style=3D"padding-top: 10px; padding-right: 10px; padding-bott=
+om: 10px; padding-left: 10px; mso-table-lspace: 0pt; mso-table-rspace: 0pt;=
+"><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"100%" cl=
+ass=3D"tinymce-wrap index-module_WidgetText_2MGea" style=3D"font-size: 14px=
+; mso-table-lspace: 0pt; mso-table-rspace: 0pt;"><tbody><tr><td style=3D"fo=
+nt-family: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-table-lspace: 0pt; mso=
+-table-rspace: 0pt;"><p style=3D"margin: 0;padding: 0;word-break: break-wor=
+d;"><span style=3D"font-family: Arial, Helvetica, sans-serif;"></span></p><=
+p style=3D"margin: 0;padding: 0;word-break: break-word;line-height:1.35;mar=
+gin-top:0pt;margin-bottom:0pt;mso-line-height-alt:22px;"><span style=3D"fon=
+t-size: 14px; color: rgb(0, 0, 0);"><span style=3D"font-weight: normal; fon=
+t-style: normal; font-variant: none; text-decoration: none; vertical-align:=
+ baseline; white-space: pre-wrap; font-family: Arial, Helvetica, sans-serif=
+;"></span><span style=3D"font-weight: normal; font-style: normal; font-vari=
+ant: none; text-decoration: none; vertical-align: baseline; white-space: pr=
+e-wrap; font-family: Arial, Helvetica, sans-serif;">Dear Kling AI Creators,=
+</span></span></p><span style=3D"font-family: Arial, Helvetica, sans-serif;=
+ color: rgb(0, 0, 0);"><br></span><p style=3D"margin: 0;padding: 0;word-bre=
+ak: break-word;line-height:1.45;margin-top:0pt;margin-bottom:0pt;mso-line-h=
+eight-alt:23px;"></p><span style=3D"font-family: Arial, Helvetica, sans-ser=
+if; color: rgb(0, 0, 0);">Kling Image 4.0, our next-generation image genera=
+tion model, is officially here! With outstanding generation capabilities, i=
+t ranks among the world's leading image models.</span><br><p style=3D"margi=
+n: 0;padding: 0;word-break: break-word;"><span style=3D"font-family: Arial,=
+ Helvetica, sans-serif;"></span></p></td></tr></tbody></table></td></tr></t=
+body></table></td></tr></tbody></table><table data-v-684605a7=3D"" width=3D=
+"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentatio=
+n"><tbody><tr><td width=3D"100%"><table data-v-684605a7=3D"" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0" width=3D"100%" align=3D"center" style=3D=
+"width: 100%; box-sizing: border-box; line-height: normal; font-size: 14px;=
+ mso-table-lspace: 0pt; mso-table-rspace: 0pt;"><tbody><tr><td class=3D"Wid=
+get index-module_Widget_3Alx7" style=3D"padding-top: 10px; padding-right: 1=
+0px; padding-bottom: 10px; padding-left: 10px; mso-table-lspace: 0pt; mso-t=
+able-rspace: 0pt;"><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" =
+width=3D"100%" class=3D"tinymce-wrap index-module_WidgetText_2MGea" style=
+=3D"font-size: 14px; mso-table-lspace: 0pt; mso-table-rspace: 0pt;"><tbody>=
+<tr><td style=3D"font-family: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-tab=
+le-lspace: 0pt; mso-table-rspace: 0pt;"><p style=3D"margin: 0;padding: 0;wo=
+rd-break: break-word;"><span style=3D"font-family: Arial, Helvetica, sans-s=
+erif;"></span></p><p style=3D"margin: 0;padding: 0;word-break: break-word;l=
+ine-height:1.45;margin-top:0pt;margin-bottom:0pt;mso-line-height-alt:23px;"=
+><span style=3D"color: rgb(0, 0, 0);"><span style=3D"font-family: Arial, He=
+lvetica, sans-serif;"><span style=3D"font-size: 12px; background-color: tra=
+nsparent; font-weight: normal; font-style: normal; font-variant: none; text=
+-decoration: none; vertical-align: baseline; white-space: pre-wrap;"></span=
+></span><span style=3D"font-size: 14px;"><span style=3D"font-family: Arial,=
+ Helvetica, sans-serif;"><span style=3D"background-color: transparent; font=
+-weight: normal; font-style: normal; font-variant: none; text-decoration: n=
+one; vertical-align: baseline; white-space: pre-wrap;">With this upgrade, K=
+ling Image 4.0 delivers significant improvements in </span><span style=3D"b=
+ackground-color: transparent; font-weight: bold; font-style: normal; font-v=
+ariant: none; text-decoration: none; vertical-align: baseline; white-space:=
+ pre-wrap;">visual realism, text rendering, instruction following</span><sp=
+an style=3D"background-color: transparent; font-weight: normal; font-style:=
+ normal; font-variant: none; text-decoration: none; vertical-align: baselin=
+e; white-space: pre-wrap;">, and </span><span style=3D"background-color: tr=
+ansparent; font-weight: bold; font-style: normal; font-variant: none; text-=
+decoration: none; vertical-align: baseline; white-space: pre-wrap;">consist=
+ency</span><span style=3D"background-color: transparent; font-weight: norma=
+l; font-style: normal; font-variant: none; text-decoration: none; vertical-=
+align: baseline; white-space: pre-wrap;">. These improvements bring more na=
+tural lighting and textures, more striking designs combining text and image=
+s, and more accurate rendering of complex ideas.</span></span></span></span=
+></p><p style=3D"margin: 0;padding: 0;word-break: break-word;line-height:1.=
+45;margin-top:0pt;margin-bottom:0pt;mso-line-height-alt:23px;"><span style=
+=3D"color: rgb(0, 0, 0);"><span style=3D"font-size: 14px;"><span style=3D"f=
+ont-family: Arial, Helvetica, sans-serif;"><span style=3D"background-color:=
+ transparent; font-weight: normal; font-style: normal; font-variant: none; =
+text-decoration: none; vertical-align: baseline; white-space: pre-wrap;"><b=
+r></span></span></span></span></p><p style=3D"margin: 0;padding: 0;word-bre=
+ak: break-word;line-height:1.45;margin-top:0pt;margin-bottom:0pt;mso-line-h=
+eight-alt:23px;"><span style=3D"font-size: 14px;"><span style=3D"font-famil=
+y: Arial, Helvetica, sans-serif; color: rgb(0, 0, 0);"><span style=3D"backg=
+round-color: transparent; font-weight: normal; font-style: normal; font-var=
+iant: none; text-decoration: none; vertical-align: baseline; white-space: p=
+re-wrap;">Beyond these enhancements, </span><span style=3D"background-color=
+: transparent; font-weight: bold; font-style: normal; font-variant: none; t=
+ext-decoration: none; vertical-align: baseline; white-space: pre-wrap;">nat=
+ive 8K output</span><span style=3D"background-color: transparent; font-weig=
+ht: normal; font-style: normal; font-variant: none; text-decoration: none; =
+vertical-align: baseline; white-space: pre-wrap;"> captures rich detail, wh=
+ile Image Sets let you create a cohesive collection from a single prompt. T=
+ogether, these capabilities help you craft detailed individual images and p=
+roduce coordinated image sets more efficiently.</span></span></span></p><p =
+style=3D"margin: 0;padding: 0;word-break: break-word;line-height:1.45;margi=
+n-top:0pt;margin-bottom:0pt;mso-line-height-alt:23px;"><span style=3D"font-=
+size: 14px;"><span style=3D"background-color: var(--color-docs-color-palett=
+e-red-1,#FCD9DA); font-variant-ligatures: none; white-space: pre-wrap; text=
+-align: initial; font-family: Arial, Helvetica, sans-serif; color: rgb(0, 0=
+, 0);"><br></span></span></p><p style=3D"margin: 0;padding: 0;word-break: b=
+reak-word;line-height:1.45;margin-top:0pt;margin-bottom:0pt;mso-line-height=
+-alt:23px;"><span style=3D"font-size: 14px;"><span style=3D"font-variant-li=
+gatures: none; white-space: pre-wrap; text-align: initial; font-family: Ari=
+al, Helvetica, sans-serif; color: rgb(0, 0, 0);">Three Key Upgrades:</span>=
+</span></p><p style=3D"margin: 0;padding: 0;word-break: break-word;line-hei=
+ght:1.45;margin-top:0pt;margin-bottom:0pt;mso-line-height-alt:23px;"><span =
+style=3D"font-size: 14px;"><span style=3D"font-family: Arial, Helvetica, sa=
+ns-serif; color: rgb(0, 0, 0);"><span style=3D"font-style: normal; font-var=
+iant: none; text-decoration: none; vertical-align: baseline; white-space: p=
+re-wrap; font-weight: bold;">=F0=9F=93=B7 Enhanced Realism &amp; Native 8K<=
+/span><span style=3D"font-weight: normal; font-style: normal; font-variant:=
+ none; text-decoration: none; vertical-align: baseline; white-space: pre-wr=
+ap;">: Natural Lighting, Stunning Detail</span></span></span></p><p style=
+=3D"margin: 0;padding: 0;word-break: break-word;line-height:1.45;margin-top=
+:0pt;margin-bottom:0pt;mso-line-height-alt:23px;"><span style=3D"font-size:=
+ 14px;"><span style=3D"font-family: Arial, Helvetica, sans-serif; color: rg=
+b(0, 0, 0);"><span style=3D"font-style: normal; font-variant: none; text-de=
+coration: none; vertical-align: baseline; white-space: pre-wrap; font-weigh=
+t: bold;">=F0=9F=93=83 Exceptional Text Rendering</span><span style=3D"font=
+-weight: normal; font-style: normal; font-variant: none; text-decoration: n=
+one; vertical-align: baseline; white-space: pre-wrap;">: Crisp Small Text, =
+Creative Typography</span></span></span></p><p style=3D"margin: 0;padding: =
+0;word-break: break-word;line-height:1.45;margin-top:0pt;margin-bottom:0pt;=
+mso-line-height-alt:23px;"><span style=3D"font-size: 14px;"><span style=3D"=
+font-family: Arial, Helvetica, sans-serif; color: rgb(0, 0, 0);"><span styl=
+e=3D"font-style: normal; font-variant: none; text-decoration: none; vertica=
+l-align: baseline; white-space: pre-wrap; font-weight: bold;">=F0=9F=A7=A9 =
+Consistent Image Sets &amp; Long-Form Image Generation</span><span style=3D=
+"font-weight: normal; font-style: normal; font-variant: none; text-decorati=
+on: none; vertical-align: baseline; white-space: pre-wrap;">: Create Comple=
+te Sets, Design Full Pages</span></span></span></p><p style=3D"margin: 0;pa=
+dding: 0;word-break: break-word;"><span style=3D"font-family: Arial, Helvet=
+ica, sans-serif; color: rgb(0, 0, 0);"><br></span></p><p style=3D"margin: 0=
+;padding: 0;word-break: break-word;line-height:1.45;margin-top:0pt;margin-b=
+ottom:0pt;mso-line-height-alt:23px;"></p><p style=3D"margin: 0;padding: 0;w=
+ord-break: break-word;line-height:1.45;margin-top:0pt;margin-bottom:0pt;mso=
+-line-height-alt:23px;"><span style=3D"font-size: 14px;"><span style=3D"bac=
+kground-color: transparent; font-weight: normal; font-style: normal; font-v=
+ariant: none; text-decoration: none; vertical-align: baseline; white-space:=
+ pre-wrap; font-family: Arial, Helvetica, sans-serif; color: rgb(0, 0, 0);"=
+>Try the new Kling Image 4.0 today and bring your vision to life! =F0=9F=8E=
+=A8</span></span></p><p style=3D"margin: 0;padding: 0;word-break: break-wor=
+d;"><span style=3D"font-family: Arial, Helvetica, sans-serif;"></span></p><=
+/td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></tabl=
+e><table data-v-684605a7=3D"" width=3D"100%" border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0" role=3D"presentation"><tbody><tr><td width=3D"100%"><tab=
+le data-v-684605a7=3D"" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%" align=3D"center" style=3D"width: 100%; box-sizing: border-box;=
+ text-align: center; line-height: normal; font-size: 14px; mso-table-lspace=
+: 0pt; mso-table-rspace: 0pt;"><tbody><tr><td align=3D"center" class=3D"Wid=
+get index-module_Widget_3Alx7" style=3D"padding-top: 10px; padding-right: 1=
+0px; padding-bottom: 10px; padding-left: 10px; mso-table-lspace: 0pt; mso-t=
+able-rspace: 0pt;"><table data-v-e33ecefe=3D"" cellpadding=3D"0" cellspacin=
+g=3D"0" border=3D"0" style=3D"max-width: 580px;"><tbody data-v-e33ecefe=3D"=
+"><tr data-v-e33ecefe=3D""><td data-v-e33ecefe=3D"" align=3D"center"><div>
+            <!--[if !mso]><!-->
+          </div>
+          <a class=3D"widgetButton" rel=3D"noopener noreferrer" title=3D"" =
+href=3D"https://mail-track.klingai.com/track/click2/eNp1kLtuhDAQRf_FCp3x2uM=
+HuEukKGWKFGmiCHlhYK3FGGFQiij_HrNsF0VyNefO9eh81EJWGighlIjKai65ULWwVSMy4LYBCc=
+KAbrQBYKktBS-hBK1L4FD66Ry3qeMPYRsubsSz66TSj0NwfmRtDISCAcVrQ8llXedUyKfT6Tr6a=
+WDOn9w8F_Klw-SHCZe3uK346gIW8jmGyZc-uAELMNc4xiW945J8nDJUjOfptoYmxW1p9_yEX2nE=
+dcUlk1z7D9l3AnZ-C5ngfuR92Lowu3zF0d74MNx7_gJCOSW9GxPuxrhgSjFRAROGk5vF_OreGpT=
+QWeS96WTfOauVqF0NRrZnKY_U_n-5Lq69spsS5w9l3z_0cE-FVjn2n1phpJXq8xdPLIhX.html"=
+ target=3D"_blank" style=3D"display: block;font-size: 14px;font-family:=E5=
+=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91;color:#7bfa00;text-decoration:none;" >
+        <table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"10=
+0%" style=3D"width:100%;table-layout:auto;border-collapse:separate;border-s=
+pacing:0;">
+          <tbody>
+            <tr>
+              <td align=3D"center" style=3D"text-align:center;text-decorati=
+on:none;padding-top:12px;padding-bottom:12px;padding-left:24px;padding-righ=
+t:24px;border-radius:6px;border-width:0px;border-style:none;border-color:#c=
+8c8c8;background-color:#000;color:#7bfa00;font-family:=E5=BE=AE=E8=BD=AF=E9=
+=9B=85=E9=BB=91;font-size:14px;direction:ltr;letter-spacing:0px;font-weight=
+:bold;overflow-wrap:break-word;">
+                <span style=3D"color: #7bfa00; font-weight: bold;">Try Klin=
+g Image&nbsp;4.0</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </a>
+     =20
+          <div>
+            <!--<![endif]-->
+          </div>
+          <div>
+            <!--[if mso]>
+              <table cellpadding=3D"0" title=3D"" cellspacing=3D"0" border=
+=3D"0" style=3D"mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
+      <tbody>
+        <tr>
+          <td align=3D"center" style=3D"mso-table-lspace: 0pt; mso-table-rs=
+pace: 0pt;">
+            <v:roundrect  href=3D"https://mail-track.klingai.com/track/clic=
+k2/eNp1kLtuhDAQRf_FCp3x2uMHuEukKGWKFGmiCHlhYK3FGGFQiij_HrNsF0VyNefO9eh81EJW=
+GighlIjKai65ULWwVSMy4LYBCcKAbrQBYKktBS-hBK1L4FD66Ry3qeMPYRsubsSz66TSj0NwfmR=
+tDISCAcVrQ8llXedUyKfT6Tr6aWDOn9w8F_Klw-SHCZe3uK346gIW8jmGyZc-uAELMNc4xiW945=
+J8nDJUjOfptoYmxW1p9_yEX2nEdcUlk1z7D9l3AnZ-C5ngfuR92Lowu3zF0d74MNx7_gJCOSW9G=
+xPuxrhgSjFRAROGk5vF_OreGpTQWeS96WTfOauVqF0NRrZnKY_U_n-5Lq69spsS5w9l3z_0cE-F=
+Vjn2n1phpJXq8xdPLIhX.html" xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:=
+w=3D"urn:schemas-microsoft-com:office:word" style=3D"v-text-anchor:middle; =
+width:179px; height:44px;"
+              arcsize=3D"15%" stroked=3D"f" strokecolor=3D"#c8c8c8" strokew=
+eight=3D"0px" fillcolor=3D"#000" ><w:anchorlock />
+              <center style=3D"color: #7bfa00;display: block;font-size: 14p=
+x;font-family:=E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91;font-style: normal;font-=
+weight: bold;letter-spacing: 0px;text-decoration: none;text-align: center;d=
+irection: ltr;mso-line-height-rule:exactly;">Try Kling Image=C2=A04.0</cent=
+er>
+            </v:roundrect>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+            <![endif]-->
+          </div></td></tr></tbody></table></td></tr></tbody></table></td></=
+tr></tbody></table><table data-v-684605a7=3D"" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation"><tbody><tr><td wi=
+dth=3D"100%"><table data-v-684605a7=3D"" border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" width=3D"100%" align=3D"center" style=3D"width: 100%; box-si=
+zing: border-box; line-height: normal; font-size: 14px; mso-table-lspace: 0=
+pt; mso-table-rspace: 0pt;"><tbody><tr><td class=3D"Widget index-module_Wid=
+get_3Alx7" style=3D"padding-top: 10px; padding-right: 10px; padding-bottom:=
+ 10px; padding-left: 10px; mso-table-lspace: 0pt; mso-table-rspace: 0pt;"><=
+table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"100%" class=
+=3D"tinymce-wrap index-module_WidgetText_2MGea" style=3D"font-size: 14px; m=
+so-table-lspace: 0pt; mso-table-rspace: 0pt;"><tbody><tr><td style=3D"font-=
+family: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91; mso-table-lspace: 0pt; mso-ta=
+ble-rspace: 0pt;"><p style=3D"margin: 0;padding: 0;word-break: break-word;"=
+><span style=3D"font-family: Arial, Helvetica, sans-serif; color: rgb(0, 0,=
+ 0);">Also, don't miss our biggest Black Friday sale of the year =E2=80=94 =
+starting Nov 18 (UTC-8)! Get up to 50% off Subscriptions. Best deal of the =
+year, don't wait!</span><br></p><p style=3D"margin: 0;padding: 0;word-break=
+: break-word;"><br></p><p style=3D"margin: 0;padding: 0;word-break: break-w=
+ord;">
+</p><p style=3D"margin: 0;padding: 0;word-break: break-word;"><span style=
+=3D"font-family: Arial, Helvetica, sans-serif; color: rgb(0, 0, 0);">=E2=80=
+=94The Kling AI Team</span></p></td></tr></tbody></table></td></tr></tbody>=
+</table></td></tr></tbody></table><table data-v-684605a7=3D"" width=3D"100%=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation"><t=
+body><tr><td width=3D"100%"><table data-v-684605a7=3D"" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" width=3D"100%" align=3D"center" style=3D"widt=
+h: 100%; box-sizing: border-box; background-color: rgb(250, 250, 250); text=
+-align: center; line-height: normal; font-size: 14px; mso-table-lspace: 0pt=
+; mso-table-rspace: 0pt;"><tbody><tr><td align=3D"center" class=3D"Widget i=
+ndex-module_Widget_3Alx7" style=3D"padding-top: 10px; padding-right: 10px; =
+padding-bottom: 10px; padding-left: 10px; mso-table-lspace: 0pt; mso-table-=
+rspace: 0pt;"><table data-v-10ed4f3b=3D"" cellpadding=3D"0" cellspacing=3D"=
+0" border=3D"0" align=3D"center" width=3D"100%" class=3D"WidgetSocial"><tbo=
+dy data-v-10ed4f3b=3D""><tr data-v-10ed4f3b=3D""><td data-v-10ed4f3b=3D"" a=
+lign=3D"center" valign=3D"middle"><table data-v-10ed4f3b=3D"" cellpadding=
+=3D"0" cellspacing=3D"0" border=3D"0" align=3D"center"><tbody data-v-10ed4f=
+3b=3D""><tr data-v-10ed4f3b=3D"" class=3D"mso-btn"><td data-v-10ed4f3b=3D""=
+ align=3D"center" valign=3D"middle"><span data-v-10ed4f3b=3D""><!--[if mso]=
+>
+								<table align=3D"left" border=3D"0" cellspacing=3D "0" cellpadding=
+=3D"0"> <tr>
+								<![endif]--></span><span data-v-10ed4f3b=3D""><!--[if mso]><td alig=
+n=3D"center" valign=3D"top" style=3D"padding:10px"><![endif]--></span><span=
+ data-v-10ed4f3b=3D"" style=3D"margin: 10px; display: inline-block;"><a dat=
+a-v-10ed4f3b=3D"" href=3D"https://mail-track.klingai.com/track/click2/eNp1z=
+0tuhDAMgOG7RO0uCbbz3rXnqCpkCMNEw2M0MGJR9e6F0m0l7_xL_vwR0QRHUggpMCQHBtBGTKHG=
+fQGpJkPoydXOE-mlVQiKFDmnCEiVqZmfU4aX8dlfeegazsa6t37kMuh2HoUkTxail-K6rvfl1bx=
+X1bZtukzLyv2Dx6OqbkOZei71fLmUtvBQCQlSXHhYuoMFqK3VGEijB_FL3QcaaILPng0TdDnlbG=
+LjXWyD8dakeFaHRK0Pbm_678rp-vqW54MSnd2z__zoTTL28wdzYFK5.html" target=3D"_bla=
+nk" rel=3D"noreferrer" style=3D"display: inline-block;" ><img data-v-10ed4f=
+3b=3D"" src=3D"https://cdn2.shanedit.com/slogo/Instagram1.png" alt=3D"Insta=
+gram" width=3D"24" height=3D"24"></a></span><span data-v-10ed4f3b=3D""><!--=
+[if mso]>
+									</td>
+									<![endif]--></span><span data-v-10ed4f3b=3D""><!--[if mso]><td ali=
+gn=3D"center" valign=3D"top" style=3D"padding:10px"><![endif]--></span><spa=
+n data-v-10ed4f3b=3D"" style=3D"margin: 10px; display: inline-block;"><a da=
+ta-v-10ed4f3b=3D"" href=3D"https://mail-track.klingai.com/track/click2/eNp1=
+z0tuhDAMgOG7RJ1dEmznAdm156gqlAcwEQFGhRGLqncvlG4reedf8uf3BlVtiDPGGdbOgALUDbq=
+6xWMBriVFaMm0xhLJNQoEQYKMEQQk8hyW55zgZXoOd1-64JPS5nWYfC4yLhPjZElDYzm7b9tjva=
+m3qtr3XW553JbxTKqbhrHkefC5Xfo-x-wL48BZ78vanSpAqbXEmiRaYL_SY1ITauVtH5MzKVlrv=
+FMhqhA0dUCAV3VCxPbp4yj_jlysr29-_cfR6CP7j49WOaU_fgDyllJm.html" target=3D"_bl=
+ank" rel=3D"noreferrer" style=3D"display: inline-block;" ><img data-v-10ed4=
+f3b=3D"" src=3D"https://cdn2.shanedit.com/slogo/TikTok1.png" alt=3D"TikTok"=
+ width=3D"24" height=3D"24"></a></span><span data-v-10ed4f3b=3D""><!--[if m=
+so]>
+									</td>
+									<![endif]--></span><span data-v-10ed4f3b=3D""><!--[if mso]><td ali=
+gn=3D"center" valign=3D"top" style=3D"padding:10px"><![endif]--></span><spa=
+n data-v-10ed4f3b=3D"" style=3D"margin: 10px; display: inline-block;"><a da=
+ta-v-10ed4f3b=3D"" href=3D"https://mail-track.klingai.com/track/click2/eNp1=
+z7tOxDAUBNB_saCzHd_rZ7ql3nIrhFDkxHbWu3mgxEsB4t9JSI003Uxx5s2BtBopIZSArbWQApS=
+D2jawFaJuUCIY1I02iHztGAiGDLVmKJDlqZ0fUxBP46O_-iG2PkilT_3o88C7eSQUDSrhDCXXUj=
+7WZ_lSVSGv3byEva_y9JlLrFy5udfb5eu8ECooSX5Y4w4SwJXiYJGDEeQPuUV3ERwECxKwTcE7T=
+G1CmVzy0kMbj9VuYGXx3Z3fhzz1Ph-i7x96XKOg1Tb7Tw5G1lK9_wIgYVDU.html" target=3D=
+"_blank" rel=3D"noreferrer" style=3D"display: inline-block;" ><img data-v-1=
+0ed4f3b=3D"" src=3D"https://sscdn2.ltyears.com/editor/26590/20250619/b3ffe7=
+9719fd305c4540db1224ceb75e.png" alt=3D"discord" width=3D"24" height=3D"24">=
+</a></span><span data-v-10ed4f3b=3D""><!--[if mso]>
+									</td>
+									<![endif]--></span><span data-v-10ed4f3b=3D""><!--[if mso]><td ali=
+gn=3D"center" valign=3D"top" style=3D"padding:10px"><![endif]--></span><spa=
+n data-v-10ed4f3b=3D"" style=3D"margin: 10px; display: inline-block;"><a da=
+ta-v-10ed4f3b=3D"" href=3D"https://mail-track.klingai.com/track/click2/eNp1=
+z89qwzAMBvB3MevNdiT5j-Jbe-4jjBFsp0lNk7Q0KQzG3n3Jci7o9n1IP33WaNiRFEIK5ODAANo=
+aAze4BhAaMoSeXOM8kZ6zQlCkyDlFQKpM6f6aWvgYX_01DpcUW2PdsR9jGXS-j0KSJwu1l-K6LI=
+_5YE5V9b0l1XkoU9_EIiRI0cVhvmwCQG2tRiaNHsS_ah3uKBlgi8BtB5x5pXWYMIZcJ3Bmb21H1=
+fKM-aZv2_JYdsLPr9x_kejsWntHRW-CsV9_RWtKCw=3D=3D.html" target=3D"_blank" rel=
+=3D"noreferrer" style=3D"display: inline-block;" ><img data-v-10ed4f3b=3D""=
+ src=3D"https://cdn2.shanedit.com/slogo/X1.png" alt=3D"X" width=3D"24" heig=
+ht=3D"24"></a></span><span data-v-10ed4f3b=3D""><!--[if mso]>
+									</td>
+									<![endif]--></span><span data-v-10ed4f3b=3D""><!--[if mso]><td ali=
+gn=3D"center" valign=3D"top" style=3D"padding:10px"><![endif]--></span><spa=
+n data-v-10ed4f3b=3D"" style=3D"margin: 10px; display: inline-block;"><a da=
+ta-v-10ed4f3b=3D"" href=3D"https://mail-track.klingai.com/track/click2/eNp1=
+z0tuhDAMgOG7RJ1dEmzHScius-4RqgolwDDR8KgGEKqq3r1Q1pW88y_r83uJxluSQkiBPlgwgFx=
+i8BXuCwgVGUJHtrKOSM-1QlCkyFpFQCqPaVrHBl6GtbvHvk2xMWxfuyHmXtfTICQ5YiidFPdl-Z=
+wv5loU27bpr2ld1tQeTXFheOvz2FUxCwlS3GI_twcHUDNr9KTRgfgj7tMiN8kbdj4Fb7kxiUrbu=
+huYgBgwnNUhUMsz1g_9OI7HfHq-f-T5mETLe_afG50Jhj9-AcplTnY=3D.html" target=3D"_=
+blank" rel=3D"noreferrer" style=3D"display: inline-block;" ><img data-v-10e=
+d4f3b=3D"" src=3D"https://cdn2.shanedit.com/slogo/YouTube1.png" alt=3D"YouT=
+ube" width=3D"24" height=3D"24"></a></span><span data-v-10ed4f3b=3D""><!--[=
+if mso]>
+									</td>
+									<![endif]--></span><span data-v-10ed4f3b=3D""><!--[if mso]>
+								</tr></table>
+								<![endif]--></span></td></tr></tbody></table></td></tr></tbody></ta=
+ble></td></tr></tbody></table></td></tr></tbody></table><table data-v-68460=
+5a7=3D"" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" ro=
+le=3D"presentation"><tbody><tr><td width=3D"100%"><table data-v-684605a7=3D=
+"" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" align=3D=
+"center" style=3D"width: 100%; box-sizing: border-box; background-color: rg=
+b(255, 255, 255); text-align: center; line-height: normal; font-size: 14px;=
+ mso-table-lspace: 0pt; mso-table-rspace: 0pt;"><tbody><tr><td align=3D"cen=
+ter" class=3D"Widget index-module_Widget_3Alx7" style=3D"padding-top: 10px;=
+ padding-right: 10px; padding-bottom: 10px; padding-left: 10px; mso-table-l=
+space: 0pt; mso-table-rspace: 0pt;"><table data-v-f2d02f06=3D"" cellpadding=
+=3D"0" cellspacing=3D"0" border=3D"0" align=3D"center" width=3D"100%" class=
+=3D"WidgetImage WidgetImagePlain" style=3D"mso-table-lspace: 0pt; mso-table=
+-rspace: 0pt;"><tbody data-v-f2d02f06=3D""><tr data-v-f2d02f06=3D""><td dat=
+a-v-f2d02f06=3D"" align=3D"center" valign=3D"top" style=3D"mso-table-lspace=
+: 0pt; mso-table-rspace: 0pt;"><table data-v-f2d02f06=3D"" cellpadding=3D"0=
+" cellspacing=3D"0" border=3D"0" align=3D"center" width=3D"100%" style=3D"m=
+so-table-lspace: 0pt; mso-table-rspace: 0pt;"><tbody data-v-f2d02f06=3D""><=
+tr data-v-f2d02f06=3D""><td data-v-f2d02f06=3D"" align=3D"center" valign=3D=
+"top" class=3D"img-normal" style=3D"mso-table-lspace: 0pt; mso-table-rspace=
+: 0pt;"><a data-v-f2d02f06=3D"" href=3D"https://mail-track.klingai.com/trac=
+k/click2/eNp1j8tuhDAMRf8landJsJ04j93Md1QVyhBg0ACDBlhV_feG0m0lywvfI_ncj4DGM0=
+khpEAfGQygDRh9jSWAWJMhdMQ1OyK9NgpBkSJmRUBqmG_Pfc7wNu39PY3tLWVj-dJPaRh185yEJ=
+EcWgpPivm3L-m6uVZWWZdVlje2BVPt6XKrHOMx9GqohO28C2EgUhQQpujSu7WEHqK3V6EmjA_Fr=
+XMZ2MQSm5NrGGUYfutKB0cZAJsecTuoQUtsrNQ_99-jU-_qWZ0-JbAv2Xw10Jhr7-QOY61Ke.ht=
+ml" target=3D"_blank" rel=3D"noopener noreferrer nofollow" style=3D"display=
+: block;" ><span data-v-f2d02f06=3D"" style=3D"margin:0;padding:0;display:b=
+lock">
+            <span>
+              <!--[if !mso]><!-->
+            </span>
+            <table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=
+=3D"border-collapse:separate;margin:0;vertical-align:top;max-width:100%;wid=
+th:100%;height:auto">
+        <tbody>
+          <tr>
+            <td align=3D"center" valign=3D"top" style=3D"border:0;border-ra=
+dius:0;margin:0">
+              <img title=3D"" src=3D"https://sscdn.ltyears.com/editor/1/202=
+50924/bce14d427705b25dd501e02e7505c651.png" class=3D"ssImage" alt=3D"img" w=
+idth=3D"130" height=3D"auto" style=3D"max-width:100%;height:auto;border-rad=
+ius:undefined;border:0;display:block;">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+            <span>
+              <!--<![endif]-->
+            </span>
+            <span>
+              <!--[if mso]>
+              <img src=3D"https://sscdn.ltyears.com/editor/1/20250924/bce14=
+d427705b25dd501e02e7505c651.png" title=3D"" class=3D"ssImage" alt=3D"img" w=
+idth=3D"130" height=3D"auto" style=3D"width:130px;max-width:130px;height:au=
+to;border-radius:undefined;border:0;display:block;" />
+              <![endif]-->
+            </span>
+          </span></a><!----></td></tr></tbody></table></td></tr></tbody></t=
+able></td></tr></tbody></table></td></tr></tbody></table><table data-v-6846=
+05a7=3D"" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" r=
+ole=3D"presentation"><tbody><tr><td width=3D"100%"><table data-v-684605a7=
+=3D"" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" align=
+=3D"center" style=3D"width: 100%; box-sizing: border-box; background-color:=
+ rgb(255, 255, 255); text-align: center; line-height: normal; font-size: 14=
+px; mso-table-lspace: 0pt; mso-table-rspace: 0pt;"><tbody><tr><td align=3D"=
+center" class=3D"Widget index-module_Widget_3Alx7" style=3D"padding-top: 10=
+px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px; mso-tabl=
+e-lspace: 0pt; mso-table-rspace: 0pt;"><table data-v-f2d02f06=3D"" cellpadd=
+ing=3D"0" cellspacing=3D"0" border=3D"0" align=3D"center" width=3D"100%" cl=
+ass=3D"WidgetImage WidgetImagePlain" style=3D"mso-table-lspace: 0pt; mso-ta=
+ble-rspace: 0pt;"><tbody data-v-f2d02f06=3D""><tr data-v-f2d02f06=3D""><td =
+data-v-f2d02f06=3D"" align=3D"center" valign=3D"top" style=3D"mso-table-lsp=
+ace: 0pt; mso-table-rspace: 0pt;"><table data-v-f2d02f06=3D"" cellpadding=
+=3D"0" cellspacing=3D"0" border=3D"0" align=3D"center" width=3D"100%" style=
+=3D"mso-table-lspace: 0pt; mso-table-rspace: 0pt;"><tbody data-v-f2d02f06=
+=3D""><tr data-v-f2d02f06=3D""><td data-v-f2d02f06=3D"" align=3D"center" va=
+lign=3D"top" class=3D"img-normal" style=3D"mso-table-lspace: 0pt; mso-table=
+-rspace: 0pt;"><a data-v-f2d02f06=3D"" href=3D"https://mail-track.klingai.c=
+om/track/click2/eNp1j91qhDAQhd8ldO-SOJn8qHdbKH2JUmTUqGGjkTVbKKXvXnWvezvzHc7=
+5PiqlS4ucMc5UWVvQoEyl6rJR-wPqBjUqh7axDlFunVAgUKC1AgFFWNr0WHp4mR_jRNG31Gtjr-=
+NMIcouzYyjQwOV42zKed0u-rUo1kjfckxpjP5gii2nuy9oXbei93lP7th76C_67RbDMkoK8iv0P=
+sluosw4cDZQ3PwxGJQ0RqoSpXLATonjbAdqHbRkh12otUC6rGhw3nUEYM2TOjaKfKfuJs-eveZc=
+_PPLn-pcWbNj_5kpp2ttPv8ARFBbrA=3D=3D.html" target=3D"_blank" rel=3D"noopene=
+r noreferrer nofollow" style=3D"display: block;" ><span data-v-f2d02f06=3D"=
+" style=3D"margin:0;padding:0;display:block">
+            <span>
+              <!--[if !mso]><!-->
+            </span>
+            <table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=
+=3D"border-collapse:separate;margin:0;vertical-align:top;max-width:100%;wid=
+th:100%;height:auto">
+        <tbody>
+          <tr>
+            <td align=3D"center" valign=3D"top" style=3D"border:0;border-ra=
+dius:0;margin:0">
+              <img title=3D"" src=3D"https://sscdn.ltyears.com/editor/1/202=
+50924/d83b5a3aa66307cbda0180ebc6999d0c.png" class=3D"ssImage" alt=3D"img" w=
+idth=3D"130" height=3D"auto" style=3D"max-width:100%;height:auto;border-rad=
+ius:undefined;border:0;display:block;">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+            <span>
+              <!--<![endif]-->
+            </span>
+            <span>
+              <!--[if mso]>
+              <img src=3D"https://sscdn.ltyears.com/editor/1/20250924/d83b5=
+a3aa66307cbda0180ebc6999d0c.png" title=3D"" class=3D"ssImage" alt=3D"img" w=
+idth=3D"130" height=3D"auto" style=3D"width:130px;max-width:130px;height:au=
+to;border-radius:undefined;border:0;display:block;" />
+              <![endif]-->
+            </span>
+          </span></a><!----></td></tr></tbody></table></td></tr></tbody></t=
+able></td></tr></tbody></table></td></tr></tbody></table><table data-v-6846=
+05a7=3D"" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" r=
+ole=3D"presentation"><tbody><tr><td width=3D"100%"><table data-v-684605a7=
+=3D"" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" align=
+=3D"center" style=3D"width: 100%; box-sizing: border-box; background-color:=
+ rgb(255, 255, 255); text-align: center; line-height: normal; font-size: 14=
+px; mso-table-lspace: 0pt; mso-table-rspace: 0pt;"><tbody><tr><td align=3D"=
+center" class=3D"Widget index-module_Widget_3Alx7" style=3D"padding-top: 10=
+px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px; mso-tabl=
+e-lspace: 0pt; mso-table-rspace: 0pt;"><table data-v-f2d02f06=3D"" cellpadd=
+ing=3D"0" cellspacing=3D"0" border=3D"0" align=3D"center" width=3D"100%" cl=
+ass=3D"WidgetImage WidgetImagePlain" style=3D"mso-table-lspace: 0pt; mso-ta=
+ble-rspace: 0pt;"><tbody data-v-f2d02f06=3D""><tr data-v-f2d02f06=3D""><td =
+data-v-f2d02f06=3D"" align=3D"center" valign=3D"top" style=3D"mso-table-lsp=
+ace: 0pt; mso-table-rspace: 0pt;"><table data-v-f2d02f06=3D"" cellpadding=
+=3D"0" cellspacing=3D"0" border=3D"0" align=3D"center" width=3D"100%" style=
+=3D"mso-table-lspace: 0pt; mso-table-rspace: 0pt;"><tbody data-v-f2d02f06=
+=3D""><tr data-v-f2d02f06=3D""><td data-v-f2d02f06=3D"" align=3D"center" va=
+lign=3D"top" class=3D"fullwidth" style=3D"mso-table-lspace: 0pt; mso-table-=
+rspace: 0pt;"><a data-v-f2d02f06=3D"" href=3D"https://mail-track.klingai.co=
+m/track/click2/eNp1j0FuhDAMRe8Stbsk2E7shN30HFWFQgaYaIBBhVlVvXthWFfy6v8vvefP=
+iC4waaW0wlAzOEAfsQ4N7gXUDTlCIW5YiOyaDYIhQ8yGgEyZ28dzvsLb9BxuaezadHWeL8OUymj=
+zY1KahDxE0eq2bcv67j6q6j6WebCpVGlZlAat-jSu3cEHtN5bDGRRQL2c9pNdCbrcA7dRGLGHSE=
+eSutAKZjlXB9Js3ynf7QuQyinw86vPTzSy32f_iaK42vmvP5NXSUk=3D.html" target=3D"_b=
+lank" rel=3D"noopener noreferrer nofollow" style=3D"display: block;" ><span=
+ data-v-f2d02f06=3D"" style=3D"margin:0;padding:0;display:block">
+            <span>
+              <!--[if !mso]><!-->
+            </span>
+            <table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=
+=3D"border-collapse:separate;margin:0;vertical-align:top;max-width:100%;wid=
+th:100%;height:auto">
+        <tbody>
+          <tr>
+            <td align=3D"center" valign=3D"top" style=3D"border:0;border-ra=
+dius:0;margin:0">
+              <img title=3D"" src=3D"https://sscdn2.ltyears.com/editor/2659=
+0/20251113/8a7a6e2f4ce174dae1bb27e94ce896e4.png" class=3D"ssImage" alt=3D"i=
+mg" width=3D"580" height=3D"auto" style=3D"max-width:100%;height:auto;borde=
+r-radius:undefined;border:0;display:block;">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+            <span>
+              <!--<![endif]-->
+            </span>
+            <span>
+              <!--[if mso]>
+              <img src=3D"https://sscdn2.ltyears.com/editor/26590/20251113/=
+8a7a6e2f4ce174dae1bb27e94ce896e4.png" title=3D"" class=3D"ssImage" alt=3D"i=
+mg" width=3D"580" height=3D"auto" style=3D"width:580px;max-width:580px;heig=
+ht:auto;border-radius:undefined;border:0;display:block;" />
+              <![endif]-->
+            </span>
+          </span></a><!----></td></tr></tbody></table></td></tr></tbody></t=
+able></td></tr></tbody></table></td></tr></tbody></table><!----></td></tr><=
+/tbody></table><div data-v-0aefc895=3D"" data-v-684605a7=3D"" class=3D"colu=
+mn-btn" style=3D"left: calc(100% - 10px); display: none;"><div data-v-0aefc=
+895=3D"" class=3D"ant-btn-group ant-btn-group-sm"><button data-v-0aefc895=
+=3D"" type=3D"button" class=3D"ant-btn ant-btn-default ant-btn-icon-only"><=
+i aria-label=3D"icon: plus" class=3D"anticon anticon-plus"><svg viewBox=3D"=
+64 64 896 896" data-icon=3D"plus" width=3D"1em" height=3D"1em" fill=3D"curr=
+entColor" aria-hidden=3D"true" focusable=3D"false" class=3D""><path d=3D"M4=
+82 152h60q8 0 8 8v704q0 8-8 8h-60q-8 0-8-8V160q0-8 8-8z"></path><path d=3D"=
+M176 474h672q8 0 8 8v60q0 8-8 8H176q-8 0-8-8v-60q0-8 8-8z"></path></svg></i=
+></button><button data-v-0aefc895=3D"" disabled=3D"disabled" type=3D"button=
+" class=3D"ant-btn ant-btn-default ant-btn-icon-only"><i aria-label=3D"icon=
+: minus" class=3D"anticon anticon-minus"><svg viewBox=3D"64 64 896 896" dat=
+a-icon=3D"minus" width=3D"1em" height=3D"1em" fill=3D"currentColor" aria-hi=
+dden=3D"true" focusable=3D"false" class=3D""><path d=3D"M872 474H152c-4.4 0=
+-8 3.6-8 8v60c0 4.4 3.6 8 8 8h720c4.4 0 8-3.6 8-8v-60c0-4.4-3.6-8-8-8z"></p=
+ath></svg></i></button></div></div></td></tr></tbody></table></td></tr></tb=
+ody></table></td></tr></tbody></table></td></tr></tbody></table></td></tr><=
+/tbody></table><!--[if (gte mso 9)|(IE)]></td></tr></table><![endif]--></td=
+></tr></tbody></table></center><style data-v-4ff24956=3D"" type=3D"text/css=
+" id=3D"myStyle">.py-templateWrap, .py-templateWrap tr td, .py-templateWrap=
+ tr th{font-size: 14px; font-family: =E5=BE=AE=E8=BD=AF=E9=9B=85=E9=BB=91;}=
+.py-templateWrap a{color: #4A90E2;}.py-templateWrap .tinymce-wrap a{font-we=
+ight: inherit; font-style: inherit;}@media only screen and (max-width: 480p=
+x){.py-shapeWrap-mobileFit .py-colWrap{width: 100% !important; display: blo=
+ck !important;}.WidgetImage .fullwidth .ssImage {height: auto !important; w=
+idth:100% !important;}.row-multi .py-mobileImage-container .WidgetImagePlai=
+n .ssImage, .row-multi .py-mobileImage-container .WidgetImageTextContainer =
+.ssImage {height: auto !important; width:100% !important;}.row-multi .py-mo=
+bileImage-original .WidgetImagePlain .ssImage, .row-multi .py-mobileImage-o=
+riginal .WidgetImageTextLegacy .ssImage {height: auto !important; width:aut=
+o !important; max-width:100% !important;}.row-multi .py-mobileImage-origina=
+l .WidgetImageTextSizeV2 .ssImage {height: auto !important; max-width:100% =
+!important;}colgroup {display: none;}}</style><grammarly-desktop-integratio=
+n data-grammarly-shadow-root=3D"true" style=3D"visibility: visible !importa=
+nt;"></grammarly-desktop-integration><center><table width=3D"100%" align=3D=
+"center" style=3D"max-width:900px;margin:0 auto;width:100%;"><tbody><tr ali=
+gn=3D"center"></tr><tr align=3D"center"><td style=3D"border-top:1px #e5e5e5=
+ solid;padding-top:15px;padding-bottom:15px;" width=3D"560"><table border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0" align=3D"center"><tbody><tr><td =
+style=3D"background-color:#ddd;border:1px #ddd solid;border-radius:4px;padd=
+ing:3px 15px;text-align:center;"><a style=3D"color:#a6a6a6;background:#ddd;=
+font-size:12px;text-decoration:none;" href=3D"https://mail-track.klingai.co=
+m/track/unsubscribe.do?p=3DeyJ1c2VyX2lkIjogMTEzNzA5LCAidGFza19pZCI6ICIiLCAi=
+ZW1haWxfaWQiOiAiMTc5NTAzMDE0ODE5N18xMTM3MDlfMjMyMTYyNV81NjIyLnNjLTEwLTItMjU=
+1LTIwMi1pbmJvdW5kMCRtdWdoYWxlYmFkMzQ1QGdtYWlsLmNvbSIsICJwYWdlX2lkIjogLTEsIC=
+JzaWduIjogImJmNzA5YmQ2YjdjYzQ3YzMzZjAwNzJhZTExYWUzZjgxIiwgInVzZXJfaGVhZGVyc=
+yI6IHt9LCAibGFiZWwiOiAyNjI0MDg2LCAidHJhY2tfZG9tYWluIjogIm1haWwtdHJhY2sua2xp=
+bmdhaS5jb20iLCAicmVhbF90eXBlIjogIiIsICJuZXRlYXNlIjogImZhbHNlIiwgIm91dF9pcCI=
+6ICIxMDEuNDQuMTcyLjE2MCIsICJjb250ZW50X3R5cGUiOiAiIiwgInJlY2VpdmVyIjogIm11Z2=
+hhbGViYWQzNDVAZ21haWwuY29tIiwgIm1haWxsaXN0X2lkIjogMCwgIm92ZXJzZWFzIjogIiIsI=
+CJjYXRlZ29yeV9pZCI6IDgxMzc1MiwgIm91dF9wb29sX2lkIjogMTU0LCAidGVtcGxhdGVfaWQi=
+OiAxNjM5MzR9" target=3D"_blank" rel=3D"noopener">click to unsubscribe</a></=
+td></tr></tbody></table></td></tr></tbody></table></center></body></html>
+------=_Part_10134701_1509323055.1795030148190--
+
+
+

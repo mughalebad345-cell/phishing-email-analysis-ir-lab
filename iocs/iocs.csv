@@ -1,0 +1,10 @@
+type,indicator,defanged,context,case
+email_from,no-reply@global-pay-services.com,yes,spoofed sender display,phishing
+email_return_path,billing@secure-account-verify.com,yes,envelope sender mismatch,phishing
+email_reply_to,recover-team@mail-inbox-support.ru,yes,reply redirection,phishing
+ip,45.133.1.200,no,originating sender IP,phishing
+domain,account-verify-secure.com,yes,attacker-owned landing domain,phishing
+domain,secure-account-verify.com,yes,envelope sender domain,phishing
+domain,mail-inbox-support.ru,yes,reply-to domain,phishing
+url,hxxps://global-pay-services.account-verify-secure[.]com/login?id=8831ad92,yes,credential harvesting page,phishing
+file,Account_Statement_Nov2026.pdf.html,n/a,double-extension HTML attachment,phishing
